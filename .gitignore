@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment variables (Security - passwords aur keys kabhi push na karein)
+.env
+.env.local
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vercel local cache
+.vercel

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing & POS - Sports Shop Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .pos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .cart-summary {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+        .total-box {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">⚽ Sports Shop</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">📊 Dashboard</a></li>
+                    <li><a href="products.html">📦 Inventory & Products</a></li>
+                    <li><a href="customers.html">👥 Customers</a></li>
+                    <li class="active"><a href="billing.html">🧾 Billing & POS</a></li>
+                    <li><a href="sales.html">📈 Sales Reports</a></li>
+                </ul>
+            </div>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">
+                <h1>New Billing / Sales Counter</h1>
+            </div>
+
+            <div class="pos-grid">
+                <!-- Select Items Form -->
+                <div class="table-container">
+                    <h2 style="font-size: 1.1rem; margin-bottom: 15px;">1. Select Items & Customer</h2>
+                    
+                    <div class="form-group">
+                        <label>Select Customer (Optional)</label>
+                        <select id="select-customer">
+                            <option value="">-- Guest Customer --</option>
+                        </select>
+                    </div>
+
+                    <hr style="margin: 20px 0; border: 0; border-top: 1px solid var(--border-color);">
+
+                    <div class="form-group">
+                        <label>Select Sports Item</label>
+                        <select id="select-product">
+                            <option value="">-- Choose Product --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="item-qty" value="1" min="1">
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;" onclick="addToCart()">+ Add to Bill Cart</button>
+                </div>
+
+                <!-- Shopping Cart Summary -->
+                <div class="cart-summary">
+                    <h2 style="font-size: 1.1rem; margin-bottom: 15px;">2. Invoice Items Summary</h2>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-table-body">
+                            <tr><td colspan="5" style="text-align: center;">Cart is empty</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="total-box">
+                        <span style="font-size: 1.1rem;">Total Amount:</span>
+                        <span style="font-size: 1.5rem; font-weight: bold; color: var(--brand-orange);" id="grand-total">₹0.00</span>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; padding: 12px; margin-top: 15px; background-color: #16a34a;" onclick="processCheckout()">Checkout & Complete Sale</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Printable Invoice Modal -->
+    <div class="modal" id="invoice-modal">
+        <div class="modal-content" style="max-width: 600px;" id="printable-invoice">
+            <h2 style="text-align: center; color: var(--primary-dark);">🏆 Sports Shop Invoice</h2>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">Official Receipt</p>
+            
+            <div id="invoice-details"></div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 25px;">
+                <button class="btn btn-secondary" onclick="closeInvoiceModal()">Close</button>
+                <button class="btn btn-primary" onclick="window.print()">🖨️ Print Invoice</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/billing.js"></script>
+</body>
+</html>

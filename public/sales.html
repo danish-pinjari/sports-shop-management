@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Reports - Sports Shop Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">⚽ Sports Shop</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">📊 Dashboard</a></li>
+                    <li><a href="products.html">📦 Inventory & Products</a></li>
+                    <li><a href="customers.html">👥 Customers</a></li>
+                    <li><a href="billing.html">🧾 Billing & POS</a></li>
+                    <li class="active"><a href="sales.html">📈 Sales Reports</a></li>
+                </ul>
+            </div>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">
+                <h1>Sales History & Ledger</h1>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Invoice ID</th>
+                            <th>Customer Name</th>
+                            <th>Phone</th>
+                            <th>Date & Time</th>
+                            <th>Total Amount (₹)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-table-body">
+                        <tr><td colspan="6">Loading transaction ledger...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Invoice Details Modal -->
+    <div class="modal" id="sale-detail-modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <h2 style="margin-bottom: 15px;">Transaction Details</h2>
+            <div id="sale-detail-content"></div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="closeSaleModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/sales.js"></script>
+</body>
+</html>

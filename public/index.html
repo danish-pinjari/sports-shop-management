@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sports Shop Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div>
+                <div class="brand">⚽ Sports Shop</div>
+                <ul class="nav-links">
+                    <li class="active"><a href="index.html">📊 Dashboard</a></li>
+                    <li><a href="products.html">📦 Inventory & Products</a></li>
+                    <li><a href="customers.html">👥 Customers</a></li>
+                    <li><a href="billing.html">🧾 Billing & POS</a></li>
+                    <li><a href="sales.html">📈 Sales Reports</a></li>
+                </ul>
+            </div>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h1>Admin Dashboard</h1>
+                <span id="current-date" style="color: var(--text-muted); font-weight: 600;"></span>
+            </div>
+
+            <!-- KPI Cards Grid -->
+            <div class="stats-grid">
+                <div class="card highlight">
+                    <div class="title">Total Products</div>
+                    <div class="value" id="total-products">0</div>
+                </div>
+                <div class="card highlight">
+                    <div class="title">Total Customers</div>
+                    <div class="value" id="total-customers">0</div>
+                </div>
+                <div class="card highlight">
+                    <div class="title">Total Orders</div>
+                    <div class="value" id="total-sales">0</div>
+                </div>
+                <div class="card highlight">
+                    <div class="title">Total Revenue</div>
+                    <div class="value" id="total-revenue">₹0.00</div>
+                </div>
+            </div>
+
+            <!-- Low Stock Warnings -->
+            <div class="table-container">
+                <h2 style="font-size: 1.2rem; margin-bottom: 15px; color: var(--danger);">⚠️ Low Stock Alerts (≤ 10)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Current Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="low-stock-table">
+                        <tr><td colspan="5">Loading alerts...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="table-container">
+                <h2 style="font-size: 1.2rem; margin-bottom: 15px;">🕒 Recent Sales Transactions</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Invoice ID</th>
+                            <th>Customer Name</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-sales-table">
+                        <tr><td colspan="4">Loading recent sales...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
